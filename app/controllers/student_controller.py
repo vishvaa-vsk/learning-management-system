@@ -6,7 +6,7 @@ from app.dependencies.dependencies import get_student_service
 router = APIRouter(prefix="/students", tags=["Students"])
 
 
-@router.post("/", response_model=StudentResponse, status_code=201)
+@router.post("", response_model=StudentResponse, status_code=201)
 def register_student(data: StudentCreate, service: StudentService = Depends(get_student_service)):
     return service.register_student(data)
 

@@ -6,12 +6,12 @@ from app.dependencies.dependencies import get_course_service
 router = APIRouter(prefix="/courses", tags=["Courses"])
 
 
-@router.post("/", response_model=CourseResponse, status_code=201)
+@router.post("", response_model=CourseResponse, status_code=201)
 def create_course(data: CourseCreate, service: CourseService = Depends(get_course_service)):
     return service.create_course(data)
 
 
-@router.get("/", response_model=list[CourseResponse])
+@router.get("", response_model=list[CourseResponse])
 def get_all_courses(service: CourseService = Depends(get_course_service)):
     return service.get_all_courses()
 
